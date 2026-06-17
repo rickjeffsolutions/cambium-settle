@@ -1,0 +1,145 @@
+# cambium-settle .gitignore
+# started this on a plane, refined at 2am, still not sure why git keeps
+# tracking the sqlite blob. Hamid swore he fixed this in #441. He did not.
+
+# ========================
+# secrets / credentials
+# ========================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.yml
+secrets.yaml
+config/credentials.yml.enc
+config/master.key
+
+# these specifically — do NOT commit these ever again
+stripe_keys.json
+plaid_config.local.json
+docusign_tokens.json
+twilio_creds.local.*
+
+# ========================
+# node / js artifacts
+# ========================
+node_modules/
+.npm
+.yarn/cache
+dist/
+build/
+.next/
+.nuxt/
+*.tsbuildinfo
+
+# ========================
+# python
+# ========================
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+dist/
+.mypy_cache/
+.ruff_cache/
+
+# ========================
+# cruise data uploads
+# see JIRA-8827 — these are HUGE and we do NOT version control raw survey data
+# talk to Renata before deleting anything from /uploads manually
+# ========================
+cruise_data/
+uploads/raw/
+*.las
+*.laz
+*.xyz
+lidar_exports/
+field_survey_dumps/
+
+# ========================
+# generated deed / title PDFs
+# these are regenerated on deploy anyway, storing them here is madness
+# TODO: tell the frontend team AGAIN — 2025-11-03, still happening
+# ========================
+generated_docs/
+deeds/output/
+*.deed.pdf
+*_title_commitment.pdf
+*_closing_disclosure.pdf
+tmp_pdfs/
+
+# ========================
+# das große SQLite-Problem
+# I do not know where this comes from. It is always 4 GB. It is always named this.
+# opening a ticket after the third time it appeared. blocked since April 7.
+# ========================
+cambium_local.db
+cambium_local.db-shm
+cambium_local.db-wal
+*.sqlite
+*.sqlite3
+data/local/
+
+# ========================
+# logs
+# ========================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# ========================
+# OS nonsense
+# ========================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ========================
+# editors
+# ========================
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+
+# ========================
+# testing / coverage
+# ========================
+coverage/
+.nyc_output/
+*.lcov
+.pytest_cache/
+htmlcov/
+
+# ========================
+# misc runtime junk
+# ========================
+.cache/
+tmp/
+temp/
+*.tmp
+*.bak
+*.orig
+.parcel-cache/
+
+# 이건 왜 자꾸 생겨 진짜
+*.map.bak
+deed_preview_cache/
